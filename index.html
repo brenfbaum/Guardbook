@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GuardBook – Lifeguard jobs and event gigs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Archivo+Black&display=swap">
+<style>
+:root{--bg:#f3f8fa;--surface:#fff;--ink:#0b2a35;--muted:#52707c;--line:#cfe0e6;--red:#d62f2f;--red-ink:#fff;--teal:#0e4b5a;--water:#bfe3ec;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#07202a;--surface:#0d3040;--ink:#e8f4f7;--muted:#9bbcc7;--line:#1c4756;--red:#ff5a54;--red-ink:#2a0605;--teal:#7fd0e2;--water:#12495a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#07202a;--surface:#0d3040;--ink:#e8f4f7;--muted:#9bbcc7;--line:#1c4756;--red:#ff5a54;--red-ink:#2a0605;--teal:#7fd0e2;--water:#12495a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Archivo,system-ui,sans-serif;line-height:1.5}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.brand{font-family:"Archivo Black",Archivo,sans-serif;font-size:1.3rem;letter-spacing:-.01em}
+.brand span{color:var(--red)}
+button,input,select{font:inherit;color:inherit}
+.btn{background:var(--red);color:var(--red-ink);border:0;border-radius:8px;padding:10px 16px;font-weight:800;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.hero{background:var(--teal);color:#fff;border-radius:18px;padding:34px 28px 28px;position:relative;overflow:hidden}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero{background:var(--water);color:var(--ink)}}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:repeating-linear-gradient(90deg,var(--red) 0 36px,#fff 36px 72px)}
+.hero h1{font-family:"Archivo Black",Archivo,sans-serif;font-size:clamp(2rem,6vw,3.2rem);line-height:1.02;margin:0 0 10px;max-width:14ch}
+.hero p{margin:0 0 20px;max-width:46ch;opacity:.92}
+.search{display:grid;grid-template-columns:2fr 1.2fr auto;gap:8px;margin-bottom:14px}
+.search input,.search select{padding:12px;border-radius:8px;border:0;background:var(--surface);color:var(--ink);min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+.chip{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;cursor:pointer;font-weight:600}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.count{color:var(--muted);margin:10px 0 14px}
+.job{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--red);border-radius:10px;padding:16px 18px;margin-bottom:12px;display:grid;grid-template-columns:1fr auto;gap:6px 16px}
+.job h2{margin:0;font-size:1.15rem}
+.meta{color:var(--muted);font-size:.95rem}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tag{background:var(--water);color:var(--ink);border-radius:6px;padding:2px 9px;font-size:.85rem;font-weight:600}
+.pay{font-weight:800;text-align:right;white-space:nowrap}
+.job .btn{align-self:end}
+.tabs{display:flex;gap:6px;margin-top:22px}.tab{background:none;border:0;border-bottom:3px solid transparent;padding:8px 14px;font-weight:800;cursor:pointer;color:var(--muted)}.tab[aria-selected="true"]{color:var(--ink);border-color:var(--red)}.who{display:flex;gap:10px;align-items:center}.who small{color:var(--muted)}.btn[disabled]{opacity:.55;cursor:default}.job.gig{border-left-color:var(--teal)}.sub{grid-column:1/-1;border-top:1px solid var(--line);padding-top:10px;margin-top:6px}.sub .row2{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0}.btn.sm{padding:5px 11px;font-size:.9rem}.tag.expired{background:var(--red);color:var(--red-ink)}.tag.soon{outline:2px solid var(--red)}.msg{margin:6px 0;max-width:80%;padding:7px 11px;border-radius:10px;background:var(--water)}.msg.me{margin-left:auto;background:var(--teal);color:var(--bg)}#thread{max-height:40vh;overflow:auto;margin:10px 0}.btn.ok{background:var(--teal);color:var(--bg)}.banner{background:var(--water);border-radius:10px;padding:12px 16px;margin-top:16px;font-weight:600}.empty{text-align:center;padding:40px 10px;color:var(--muted)}
+.note{font-size:.85rem;color:var(--muted);margin:24px 0 40px}
+dialog{border:0;border-radius:14px;padding:24px;width:min(460px,92vw);background:var(--surface);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog label{display:block;font-weight:600;margin:12px 0 4px}
+dialog input,dialog select{width:100%;padding:10px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg)}
+.row{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:8px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+@media(max-width:600px){.search{grid-template-columns:1fr}.job{grid-template-columns:1fr}.pay{text-align:left}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand">Guard<span>Book</span></div>
+<div class="who"><span id="me"></span><button class="btn ghost" id="postBtn">Post a job or event</button><button class="btn" id="acctBtn">Set up profile</button></div></header>
+<section class="hero">
+<h1>Lifeguards and local events, booked.</h1>
+<p>Hosts post pool parties and jobs for their area. Lifeguards save a profile, filter by where they are, apply, and get invited.</p>
+<div class="search">
+<input id="q" type="search" placeholder="Your area (town, city or ZIP)" aria-label="Area">
+<select id="type" aria-label="Facility type"><option value="">All facility types</option><option>Pool</option><option>Beach</option><option>Waterpark</option><option>Private pool</option></select>
+<button class="btn" id="mine" disabled>Use my area</button>
+</div>
+</section>
+<div id="banner"></div>
+<div class="tabs" role="tablist"><button class="tab" role="tab" id="t-jobs">Jobs and gigs</button><button class="tab" role="tab" id="t-guards">Lifeguards near you</button><button class="tab" role="tab" id="t-mine">My activity</button></div>
+<div class="chips" role="group" aria-label="Filters" id="certs"></div>
+<div class="count" id="count" aria-live="polite"></div>
+<main id="list"></main>
+<p class="note">Pilot version: profiles, posts and applications are saved and shared between signed-in claude.ai viewers of this page. A public launch on its own domain needs its own login and database.</p>
+</div>
+
+<dialog id="dlg-acct"><form method="dialog" id="acct" style="margin:0">
+<h2 style="margin:0 0 4px">Your profile</h2>
+<label for="a-role">I am a</label><select id="a-role"><option value="guard">Lifeguard looking for work</option><option value="host">Host or facility hiring guards</option></select>
+<label for="a-name">Name</label><input id="a-name" required>
+<label for="a-area">Home area</label><input id="a-area" required placeholder="Town, State or ZIP">
+<label for="a-bio">About you (one line)</label><input id="a-bio" maxlength="140">
+<fieldset id="a-certs" style="border:0;padding:0;margin:12px 0 0"></fieldset>
+<div class="row"><button type="button" class="btn ghost" data-close="dlg-acct">Cancel</button><button class="btn" type="submit">Save profile</button></div>
+</form></dialog>
+
+<dialog id="dlg"><form method="dialog" id="form" style="margin:0">
+<h2 style="margin:0 0 4px">Post a job or event</h2>
+<label for="f-kind">What are you posting?</label><select id="f-kind"><option value="Gig">Pool party or event gig</option><option value="Job">Ongoing job</option></select>
+<label for="f-title">Title</label><input id="f-title" required placeholder="Lifeguard for birthday pool party">
+<label for="f-org">Your name or facility</label><input id="f-org" required>
+<label for="f-loc">Location</label><input id="f-loc" required placeholder="Town, State">
+<label for="f-type">Setting</label><select id="f-type"><option>Private pool</option><option>Pool</option><option>Beach</option><option>Waterpark</option></select>
+<label for="f-date">Date (for events)</label><input id="f-date" type="date">
+<label for="f-pay">Pay per hour ($)</label><input id="f-pay" type="number" min="1" step="0.5" required>
+<label for="f-cert">Required certification</label><select id="f-cert"></select>
+<div class="row"><button type="button" class="btn ghost" data-close="dlg">Cancel</button><button class="btn" type="submit">Post</button></div>
+</form></dialog>
+<dialog id="dlg-msg"><h2 id="m-title" style="margin:0">Messages</h2><div id="thread" aria-live="polite"></div><form id="mform" style="display:flex;gap:8px;margin:0"><input id="m-text" required placeholder="Write a message" maxlength="500" style="flex:1;padding:10px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg)"><button class="btn" type="submit">Send</button></form><div class="row"><button class="btn ghost" id="m-close" type="button">Close</button></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var CERTS=["Lifeguard certification","CPR/AED","Waterfront","Water safety instructor"];
+var M=[],openThread=null,P={},J=[],A=[],V=[],uid=null,dbo=null,tab="jobs",active=[],loaded=0,seen={},failed=false;function mark(k){if(!seen[k]){seen[k]=1;loaded++}}
+var $=function(i){return document.getElementById(i)};
+function esc(s){var d=document.createElement("div");d.textContent=s==null?"":String(s);return d.innerHTML.replace(/"/g,"&quot;")}
+function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(function(){t.classList.remove("show")},2600)}
+function me(){return uid&&P[uid]}
+function isHost(){return me()&&me().role==="host"}
+function isGuard(){return me()&&me().role==="guard"}
+function tg(a){return(a||[]).map(function(c){return '<span class="tag">'+esc(c)+'</span>'}).join("")}
+function fmt(d){return new Date(d+"T12:00:00").toLocaleDateString(undefined,{month:"short",day:"numeric"})}
+function jobById(id){return J.filter(function(j){return j.id===id})[0]}
+function pname(id){return P[id]?P[id].name:"A member"}
+function certState(g,c){var d=g&&g.exp&&g.exp[c];if(!d)return"none";var days=(new Date(d+"T12:00:00")-Date.now())/864e5;return days<0?"expired":days<60?"soon":"ok"}
+function ct(g){return(g.certs||[]).map(function(c){var st=certState(g,c),d=g.exp&&g.exp[c];return '<span class="tag '+st+'">'+esc(c)+(d?" – "+(st==="expired"?"expired ":"exp ")+fmt(d):"")+'</span>'}).join("")}
+async function run(fn){try{await fn()}catch(e){toast("That didn’t save. "+(e&&e.message?e.message:"Try again."))}}
+
+function renderChips(){
+ $("certs").innerHTML=CERTS.map(function(c){return '<button class="chip" aria-pressed="'+(active.indexOf(c)>-1)+'" data-c="'+esc(c)+'">'+esc(c)+'</button>'}).join("");
+ [].forEach.call(document.querySelectorAll(".chip"),function(b){b.onclick=function(){var c=b.dataset.c,i=active.indexOf(c);i>-1?active.splice(i,1):active.push(c);renderChips();render()}});
+}
+function jobCard(j){
+ var mine=j.hostId===uid,apps=A.filter(function(a){return a.jobId===j.id}),my=A.filter(function(a){return a.jobId===j.id&&a.guardId===uid})[0],btn="";
+ if(mine)btn='<span class="meta">Your post</span>';
+ else if(isGuard())btn=my?'<button class="btn" disabled>'+(my.status==="accepted"?"Accepted":my.status==="declined"?"Declined":"Applied")+'</button>':'<button class="btn" data-a="'+j.id+'">Apply</button>';
+ else btn='<span class="meta">'+(me()?"Guards apply here":"Set up a profile to apply")+'</span>';
+ return '<article class="job '+(j.k==="Gig"?"gig":"")+'"><div><h2>'+esc(j.t)+'</h2><div class="meta">'+esc(j.o)+' – '+esc(j.l)+'</div><div class="tags"><span class="tag">'+(j.k==="Gig"?"Event gig"+(j.d?" – "+fmt(j.d):""):"Ongoing job")+'</span><span class="tag">'+esc(j.ty)+'</span>'+tg(j.c)+'</div></div><div class="pay">$'+esc(j.p)+'/hr</div><span class="meta">'+apps.length+' applied</span>'+btn+'</article>';
+}
+function render(){
+ ["jobs","guards","mine"].forEach(function(t){$("t-"+t).setAttribute("aria-selected",tab===t)});
+ var q=$("q").value.trim().toLowerCase(),ty=$("type").value,h="",n=0,noun="";
+ var okC=function(c){return active.every(function(a){return(c||[]).indexOf(a)>-1})};var okG=function(g){return active.every(function(a){return(g.certs||[]).indexOf(a)>-1&&certState(g,a)!=="expired"})};
+ if(loaded<4&&!failed){$("count").textContent="Loading…";$("list").innerHTML="";return}
+ if(failed){$("count").textContent="";$("list").innerHTML='<div class="empty">GuardBook couldn’t reach its saved data. Refresh the page, and make sure you’re signed in to claude.ai.</div>';return}
+ if(tab==="jobs"){
+  var r=J.filter(function(j){return(!q||(j.t+" "+j.o+" "+j.l).toLowerCase().indexOf(q)>-1)&&(!ty||j.ty===ty)&&okC(j.c)}).sort(function(a,b){return b.at-a.at});
+  n=r.length;noun=n===1?" opening":" openings";h=r.map(jobCard).join("");
+  if(!h)h='<div class="empty">No openings here yet. '+(isHost()?"Post the first one for your area.":"Check back soon, or widen your area.")+'</div>';
+ }else if(tab==="guards"){
+  var ids=Object.keys(P).filter(function(i){var g=P[i];return g.role==="guard"&&(!q||(g.area||"").toLowerCase().indexOf(q)>-1)&&okG(g)});
+  n=ids.length;noun=n===1?" lifeguard":" lifeguards";
+  var myJobs=J.filter(function(j){return j.hostId===uid});
+  h=ids.map(function(i){var g=P[i],inv=V.filter(function(v){return v.guardId===i&&v.hostId===uid});
+   var act=!isHost()?'<span class="meta">Hosts can invite</span>':!myJobs.length?'<span class="meta">Post a job to invite</span>':inv.length?'<button class="btn" disabled>Invited</button>':'<span><select id="sel-'+esc(i)+'" aria-label="Job to invite for">'+myJobs.map(function(j){return '<option value="'+esc(j.id)+'">'+esc(j.t)+'</option>'}).join("")+'</select> <button class="btn sm" data-i="'+esc(i)+'">Invite</button></span>';
+   return '<article class="job"><div><h2>'+esc(g.name)+'</h2><div class="meta">'+esc(g.area)+(g.bio?" – "+esc(g.bio):"")+'</div><div class="tags">'+ct(g)+'</div></div><span></span><span></span>'+act+'</article>'}).join("");
+  if(!h)h='<div class="empty">No lifeguards in this area yet.</div>';
+ }else{
+  if(!me()){h='<div class="empty">Set up your profile to see your applications, invites and posts.</div>'}
+  else if(isGuard()){
+   var mineA=A.filter(function(a){return a.guardId===uid}),inv=V.filter(function(v){return v.guardId===uid});
+   n=mineA.length+inv.length;noun=" items";
+   h=inv.map(function(v){var j=jobById(v.jobId);return j?'<article class="job"><div><h2>Invited: '+esc(j.t)+'</h2><div class="meta">'+esc(pname(v.hostId))+' invited you – '+esc(j.l)+'</div></div><span></span><span></span>'+(mineA.some(function(a){return a.jobId===j.id})?'<button class="btn" disabled>Applied</button>':'<button class="btn" data-a="'+esc(j.id)+'">Apply</button>')+'</article>':""}).join("")+
+   mineA.map(function(a){var j=jobById(a.jobId);return j?'<article class="job"><div><h2>'+esc(j.t)+'</h2><div class="meta">'+esc(j.o)+' – '+esc(j.l)+'</div></div><div class="pay">'+esc(a.status)+'</div><span></span><button class="btn ghost sm" data-m="'+esc(a.id)+'">Message</button></article>':""}).join("");
+   if(!h)h='<div class="empty">No applications yet. Browse jobs and gigs and tap Apply.</div>';
+  }else{
+   var posts=J.filter(function(j){return j.hostId===uid});n=posts.length;noun=n===1?" post":" posts";
+   h=posts.map(function(j){var apps=A.filter(function(a){return a.jobId===j.id});
+    return '<article class="job '+(j.k==="Gig"?"gig":"")+'"><div><h2>'+esc(j.t)+'</h2><div class="meta">'+esc(j.l)+' – '+apps.length+' applicant'+(apps.length===1?"":"s")+'</div></div><div class="pay">$'+esc(j.p)+'/hr</div><span></span><button class="btn ghost sm" data-del="'+esc(j.id)+'">Remove post</button><div class="sub">'+(apps.length?apps.map(function(a){var g=P[a.guardId]||{};return '<div class="row2"><span><b>'+esc(g.name||"A lifeguard")+'</b> – '+esc(g.area)+'<div class="tags">'+ct(g)+'</div></span><span><button class="btn ghost sm" data-m="'+esc(a.id)+'">Message</button> '+(a.status==="pending"?'<button class="btn sm ok" data-s="accepted" data-app="'+esc(a.id)+'">Accept</button> <button class="btn ghost sm" data-s="declined" data-app="'+esc(a.id)+'">Decline</button>':'<b>'+esc(a.status)+'</b>')+'</span></div>'}).join(""):'<span class="meta">No applicants yet.</span>')+'</div></article>'}).join("");
+   if(!h)h='<div class="empty">You haven’t posted anything. Use “Post a job or event” to reach lifeguards in your area.</div>';
+  }
+ }
+ $("count").textContent=tab==="guards"||tab==="jobs"?n+noun+(q?" near “"+$("q").value.trim()+"”":""):(me()?n+noun:"");
+ $("list").innerHTML=h;
+ [].forEach.call(document.querySelectorAll("[data-a]"),function(b){b.onclick=function(){var jj=jobById(b.dataset.a),bad=jj&&(jj.c||[]).filter(function(c){return certState(me(),c)==="expired"||(me().certs||[]).indexOf(c)<0})[0];if(bad){toast("Your "+bad+" is missing or expired. Update your profile first.");return}run(async function(){await dbo.doc("applications/"+b.dataset.a+"_"+uid).set({jobId:b.dataset.a,guardId:uid,status:"pending",at:Date.now()});toast("Application sent")})}});
+ [].forEach.call(document.querySelectorAll("[data-i]"),function(b){b.onclick=function(){var g=b.dataset.i,j=$("sel-"+g).value;run(async function(){await dbo.doc("invites/"+g+"_"+j).set({guardId:g,hostId:uid,jobId:j,at:Date.now()});toast("Invite sent to "+pname(g))})}});
+ [].forEach.call(document.querySelectorAll("[data-app]"),function(b){b.onclick=function(){run(async function(){await dbo.doc("applications/"+b.dataset.app).update({status:b.dataset.s});toast("Marked "+b.dataset.s)})}});
+ [].forEach.call(document.querySelectorAll("[data-del]"),function(b){b.onclick=function(){if(confirm("Remove this post?"))run(async function(){await dbo.doc("jobs/"+b.dataset.del).delete();toast("Post removed")})}});
+}
+$("list").onclick=function(e){var b=e.target.closest("[data-m]");if(b)openMsg(b.dataset.m)};
+function openMsg(id){var a=A.filter(function(x){return x.id===id})[0];if(!a)return;openThread=id;var j=jobById(a.jobId);$("m-title").textContent=(j?j.t:"Messages")+" – "+(isHost()?pname(a.guardId):pname(j&&j.hostId));drawThread();$("dlg-msg").showModal();$("m-text").focus()}
+function drawThread(){if(!openThread)return;var m=M.filter(function(x){return x.threadId===openThread}).sort(function(a,b){return a.at-b.at});$("thread").innerHTML=m.length?m.map(function(x){return '<div class="msg '+(x.from===uid?"me":"")+'"><small>'+esc(pname(x.from))+'</small><br>'+esc(x.text)+'</div>'}).join(""):'<div class="meta">No messages yet. Say hello.</div>';$("thread").scrollTop=1e6}
+$("mform").onsubmit=function(e){e.preventDefault();var t=$("m-text").value.trim();if(!t)return;$("m-text").value="";run(async function(){await dbo.collection("messages").add({threadId:openThread,from:uid,text:t,at:Date.now()})})};
+$("m-close").onclick=function(){openThread=null;$("dlg-msg").close()};
+function renderMe(){
+ var m=me();
+ $("me").innerHTML=m?'<span><b>'+esc(m.name)+'</b><br><small>'+(m.role==="guard"?"Lifeguard":"Host")+' – '+esc(m.area)+'</small></span>':"";
+ $("acctBtn").textContent=m?"Edit profile":"Set up profile";
+ $("mine").disabled=!m;window.__warn=m&&m.role==="guard"?(m.certs||[]).filter(function(c){var x=certState(m,c);return x==="expired"||x==="soon"}).map(function(c){return c+(certState(m,c)==="expired"?" has expired":" expires "+fmt(m.exp[c]))}):[];
+ $("banner").innerHTML=!dbo&&loaded===0&&failed?'<div class="banner">Sign in to claude.ai to save a profile, post, or apply.</div>':(!m&&uid&&loaded>=4?'<div class="banner">Create your profile to apply for work or post a job.</div>':"");
+}
+function renderAll(){renderMe();render();if(window.__warn&&window.__warn.length)$("banner").innerHTML='<div class="banner">Renew soon: '+esc(window.__warn.join("; "))+'. Hosts can see your expiry dates.</div>'}
+function certBoxes(sel,exp){$("a-certs").innerHTML='<legend style="font-weight:600">Your certifications and expiry dates</legend>'+CERTS.map(function(c){return '<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin:6px 0"><label style="font-weight:400;margin:0"><input type="checkbox" value="'+esc(c)+'" style="width:auto;margin-right:8px"'+(sel.indexOf(c)>-1?" checked":"")+'>'+esc(c)+'</label><input type="date" data-exp="'+esc(c)+'" value="'+esc((exp||{})[c]||"")+'" aria-label="'+esc(c)+' expiry date" style="width:150px"></div>'}).join("")}
+function certBoxesOld(sel){$("a-certs").innerHTML='<legend style="font-weight:600">Your certifications</legend>'+CERTS.map(function(c){return '<label style="display:block;font-weight:400;margin:6px 0"><input type="checkbox" value="'+esc(c)+'" style="width:auto;margin-right:8px"'+(sel.indexOf(c)>-1?" checked":"")+'>'+esc(c)+'</label>'}).join("")}
+function openAcct(){
+ if(!dbo){toast("Sign in to claude.ai to save a profile");return}
+ var m=me()||{};$("a-role").value=m.role||"guard";$("a-name").value=m.name||"";$("a-area").value=m.area||"";$("a-bio").value=m.bio||"";
+ certBoxes(m.certs||[],m.exp||{});$("a-certs").style.display=$("a-role").value==="guard"?"":"none";$("dlg-acct").showModal()}
+$("a-role").onchange=function(){$("a-certs").style.display=this.value==="guard"?"":"none"};
+$("acctBtn").onclick=openAcct;
+$("acct").onsubmit=function(){
+ var cs=[].map.call($("a-certs").querySelectorAll("input:checked"),function(x){return x.value}),role=$("a-role").value;var ex={};cs.forEach(function(c){var i=document.querySelector('input[data-exp="'+c+'"]');if(i&&i.value)ex[c]=i.value});
+ run(async function(){await dbo.doc("profiles/"+uid).set({role:role,name:$("a-name").value.trim(),area:$("a-area").value.trim(),bio:$("a-bio").value.trim(),certs:role==="guard"?cs:[],exp:role==="guard"?ex:{}});$("q").value=$("a-area").value.trim();render();toast("Profile saved")})};
+$("mine").onclick=function(){if(me()){$("q").value=me().area;render()}};
+$("q").oninput=render;$("type").onchange=render;
+["jobs","guards","mine"].forEach(function(t){$("t-"+t).onclick=function(){tab=t;render()}});
+$("postBtn").onclick=function(){
+ if(!me()){toast("Set up a host profile first");openAcct();return}
+ if(!isHost()){toast("Posting is for host profiles. Edit your profile to switch.");return}
+ $("f-loc").value=me().area;$("f-org").value=me().name;$("dlg").showModal()};
+[].forEach.call(document.querySelectorAll("[data-close]"),function(b){b.onclick=function(){$(b.dataset.close).close()}});
+$("f-cert").innerHTML=CERTS.map(function(c){return "<option>"+c+"</option>"}).join("");
+$("form").onsubmit=function(){
+ var d={k:$("f-kind").value,t:$("f-title").value.trim(),o:$("f-org").value.trim(),l:$("f-loc").value.trim(),ty:$("f-type").value,p:parseFloat($("f-pay").value),c:[$("f-cert").value],d:$("f-date").value,hostId:uid,at:Date.now()};
+ run(async function(){await dbo.collection("jobs").add(d);$("form").reset();tab="mine";render();toast("Posted for "+d.l)})};
+
+function sub(path,set){dbo.collection(path).onSnapshot(function(s){set(s.docs.map(function(d){var x=d.data()||{};x.id=d.id;return x}));mark(path);renderAll()},function(){failed=true;renderAll()})}
+(async function(){
+ renderChips();renderAll();
+ setTimeout(function(){if(loaded<4){failed=true;renderAll()}},10000);
+ try{
+  if(typeof claude==="undefined"||!claude.use)throw 0;
+  dbo=await claude.use("db");var u=await claude.use("user");
+  if(!dbo||!u)throw 0;
+  uid=await u.id();if(!uid)throw 0;
+  dbo.collection("profiles").onSnapshot(function(s){P={};s.docs.forEach(function(d){P[d.id]=d.data()});mark("profiles");renderAll()},function(){failed=true;renderAll()});
+  dbo.collection("messages").onSnapshot(function(sn){M=sn.docs.map(function(d){var x=d.data()||{};x.id=d.id;return x});drawThread()});sub("jobs",function(x){J=x});sub("applications",function(x){A=x});sub("invites",function(x){V=x});
+ }catch(e){failed=true;renderAll()}
+})();
+</script>
+</body>
+</html>
